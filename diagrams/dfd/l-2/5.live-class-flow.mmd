@@ -1,0 +1,30 @@
+flowchart LR
+
+Student[Student]
+Instructor[Instructor]
+
+P51(("5.1<br/>Schedule Class"))
+P52(("5.2<br/>Join Live Session"))
+P53(("5.3<br/>Record Attendance"))
+P54(("5.4<br/>Upload Recording"))
+P55(("5.5<br/>Watch Recording"))
+
+D3[(D3: Live Class / Content DB)]
+D8[(D8: Attendance DB)]
+
+Instructor -->|Class Date, Meeting Link, Topic| P51
+P51 -->|Store Schedule| D3
+
+Student -->|View Schedule / Join Request| P52
+D3 -->|Class Details & Link| P52
+P52 -->|Schedule & Meeting Link| Student
+P52 -->|Join Event| P53
+
+P53 -->|Save Attendance| D8
+
+Instructor -->|Upload Recording| P54
+P54 -->|Store Recording| D3
+
+Student -->|Request Recording| P55
+D3 -->|Recorded Video| P55
+P55 -->|Playback Stream| Student
