@@ -1,0 +1,24 @@
+flowchart LR
+
+Student[Student]
+Gateway[Payment Gateway]
+
+P71(("7.1<br/>Select Course"))
+P72(("7.2<br/>Process Payment"))
+P73(("7.3<br/>Confirm Enrollment"))
+
+D5[(D5: Payment DB)]
+D2[(D2: Course & Enrollment DB)]
+
+Student -->|Course Selection| P71
+P71 -->|Course ID & Fee| P72
+
+P72 -->|Payment Request| Gateway
+Gateway -->|Payment Status| P72
+
+P72 -->|Save Transaction| D5
+P72 -->|Payment Failed Alert| Student
+P72 -->|Verified Payment| P73
+
+P73 -->|Activate Enrollment| D2
+P73 -->|Receipt & Confirmation| Student
