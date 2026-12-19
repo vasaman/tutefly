@@ -1,0 +1,29 @@
+flowchart LR
+
+Student[Student]
+
+P31(("3.1<br/>Select Course"))
+P32(("3.2<br/>View Learning Path"))
+P33(("3.3<br/>Access Chapter Content"))
+P34(("3.4<br/>Update Progress"))
+
+D2[(Course & Enrollment DB)]
+D3[(Learning Content DB)]
+D7[(Progress DB)]
+
+Student -->|Open Enrolled Course| P31
+P31 -->|Course & Student ID| D2
+D2 -->|Enrollment & Course Info| P31
+P31 -->|Verified Course| P32
+
+D2 -->|Modules & Chapters| P32
+P32 -->|Selected Chapter| P33
+
+P33 -->|Chapter Request| D3
+D3 -->|Video, PDF, Study Material| P33
+P33 -->|Video, PDF, Study Material| Student
+
+P33 -->|Chapter Completed| P34
+D7 -->|Previous Progress| P34
+P34 -->|Updated Progress| D7
+P34 -->|Completion Status| Student
