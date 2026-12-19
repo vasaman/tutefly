@@ -1,0 +1,27 @@
+flowchart LR
+
+Student[Student]
+Instructor[Instructor]
+
+P61(("6.1<br/>Create Request"))
+P62(("6.2<br/>Review Request"))
+P63(("6.3<br/>Provide Learning<br/>Solution"))
+P64(("6.4<br/>Notify Student"))
+
+D6[(D6: Learning Request DB)]
+D3[(D3: Learning Content DB)]
+
+Student -->|Request Video / Live Class / Material| P61
+P61 -->|Save Pending Request| D6
+
+D6 -->|Pending Requests| P62
+Instructor -->|Review & Decision| P62
+P62 -->|Approved| P63
+P62 -->|Rejected / Feedback| P64
+P62 -->|Update Status| D6
+
+P63 -->|Upload Video / Class / Material| D3
+P63 -->|Mark Fulfilled| D6
+P63 -->|Resource Link & Alert| P64
+
+P64 -->|Status & Notification| Student
