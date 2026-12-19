@@ -1,0 +1,35 @@
+flowchart LR
+
+Student[Student]
+Instructor[Instructor]
+
+P41(("4.1<br/>Create Assessment"))
+P42(("4.2<br/>Attempt Quiz"))
+P43(("4.3<br/>Submit Assignment"))
+P44(("4.4<br/>Evaluate Submission"))
+P45(("4.5<br/>Publish Result"))
+P46(("4.6<br/>View Result"))
+
+D4[(D4: Assessment DB)]
+D7[(D7: Result DB)]
+
+Instructor -->|Quiz / Assignment Specs| P41
+P41 -->|Store Assessment| D4
+
+Student -->|Start Quiz| P42
+D4 -->|Quiz Questions| P42
+P42 -->|Quiz Answers| D4
+P42 -->|Auto-Graded Score| P45
+
+Student -->|Upload Assignment| P43
+P43 -->|Store Submission| D4
+
+D4 -->|Submitted Assignment| P44
+Instructor -->|Marks & Feedback| P44
+P44 -->|Evaluated Score| P45
+
+P45 -->|Save Result| D7
+
+Student -->|Request Result| P46
+D7 -->|Marks & Feedback| P46
+P46 -->|Marks & Feedback| Student
