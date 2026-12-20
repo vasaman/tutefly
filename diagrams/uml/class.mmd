@@ -1,0 +1,156 @@
+classDiagram
+    class User {
+        +int userId
+        +string name
+        +string email
+        +string passwordHash
+        +string role
+        +register()
+        +login()
+        +logout()
+    }
+ 
+    class Student {
+        +enrollCourse(courseId)
+        +attemptQuiz(quizId)
+        +submitAssignment(assignmentId)
+        +createLearningRequest()
+    }
+ 
+    class Instructor {
+        +createCourse()
+        +uploadContent()
+        +scheduleLiveClass()
+        +evaluateSubmission()
+        +fulfillRequest()
+    }
+ 
+    class Admin {
+        +manageUsers()
+        +manageCourses()
+        +viewReports()
+        +updateSettings()
+    }
+ 
+    class Course {
+        +int courseId
+        +string title
+        +string description
+        +decimal price
+        +string status
+    }
+ 
+    class Enrollment {
+        +int enrollmentId
+        +date enrolledOn
+        +string status
+    }
+ 
+    class Module {
+        +int moduleId
+        +string title
+        +int sortOrder
+    }
+ 
+    class Chapter {
+        +int chapterId
+        +string title
+        +int sequence
+    }
+ 
+    class Content {
+        +int contentId
+        +string type
+        +string url
+    }
+ 
+    class LiveClass {
+        +int classId
+        +string topic
+        +datetime scheduledAt
+        +string meetingLink
+        +string recordingUrl
+    }
+ 
+    class Attendance {
+        +int attendanceId
+        +datetime joinedAt
+        +string status
+    }
+ 
+    class Quiz {
+        +int quizId
+        +string title
+        +int maxMarks
+    }
+ 
+    class Assignment {
+        +int assignmentId
+        +string title
+        +int maxMarks
+        +date dueDate
+    }
+ 
+    class Submission {
+        +int submissionId
+        +string fileOrAnswers
+        +decimal marksObtained
+        +string feedback
+        +string status
+    }
+ 
+    class Payment {
+        +int paymentId
+        +decimal amount
+        +string gatewayTxnId
+        +string status
+        +datetime paidAt
+    }
+ 
+    class LearningRequest {
+        +int requestId
+        +string title
+        +string resourceType
+        +string status
+        +int voteCount
+    }
+ 
+    %% Inheritance
+    User <|-- Student
+    User <|-- Instructor
+    User <|-- Admin
+ 
+    %% Course & Enrollment
+    Instructor "1" --> "0..*" Course : manages
+    Student "1" --> "0..*" Enrollment : has
+    Course "1" --> "0..*" Enrollment : contains
+ 
+    %% Content Hierarchy (Composition)
+    Course "1" *-- "0..*" Module : has
+    Module "1" *-- "0..*" Chapter : contains
+    Chapter "1" *-- "0..*" Content : includes
+    Chapter "1" *-- "0..*" Quiz : has
+    Chapter "1" *-- "0..*" Assignment : has
+ 
+    %% Live Classes & Attendance
+    Course "1" --> "0..*" LiveClass : schedules
+    Instructor "1" --> "0..*" LiveClass : conducts
+    LiveClass "1" --> "0..*" Attendance : tracks
+    Student "1" --> "0..*" Attendance : marks
+ 
+    %% Assessments & Submissions
+    Quiz "1" --> "0..*" Submission : receives
+    Assignment "1" --> "0..*" Submission : receives
+    Student "1" --> "0..*" Submission : submits
+ 
+    %% Payments & Requests
+    Student "1" --> "0..*" Payment : makes
+    Course "1" --> "0..*" Payment : paidFor
+    Student "1" --> "0..*" LearningRequest : creates
+    Instructor "1" --> "0..*" LearningRequest : reviews
+    Course "1" --> "0..*" LearningRequest : belongsTo
+ 
+    %% Admin Oversight
+    Admin "1" --> "0..*" User : manages
+    Admin "1" --> "0..*" Course : oversees
+    Admin "1" --> "0..*" Payment : audits
