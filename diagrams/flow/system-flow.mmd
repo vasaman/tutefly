@@ -1,0 +1,64 @@
+flowchart TD
+    Start([Start])
+    Home[Public Home Page]
+    Login{Logged In?}
+    Auth[Login / Register / OTP]
+    Role{User Role}
+ 
+    StudentDash[Student Dashboard]
+    InstructorDash[Instructor Dashboard]
+    AdminDash[Admin Dashboard]
+ 
+    %% Student Actions
+    Course[Browse / Select Course]
+    Payment[Process Payment]
+    Learning[Access Learning Path & Live Classes]
+    Quiz[Attempt Quiz / Submit Assignment]
+    Request[Submit / Upvote Learning Request]
+ 
+    %% Instructor Actions
+    ManageCourse[Create Courses & Upload Content]
+    LiveAndGrade[Live Classes & Grade Submissions]
+    FulfillReq[Review & Fulfill Requests]
+ 
+    %% Admin Actions
+    AdminOps[Manage Users, Courses & Settings]
+    Reports[Payments, Reports & Analytics]
+ 
+    End([Logout / End])
+ 
+    Start --> Home
+    Home --> Login
+    Login -->|No| Auth
+    Auth --> Login
+    Login -->|Yes| Role
+ 
+    Role -->|Student| StudentDash
+    Role -->|Instructor| InstructorDash
+    Role -->|Admin| AdminDash
+ 
+    %% Student Flow
+    StudentDash --> Course
+    Course --> Payment
+    Payment -->|Verified| Learning
+    Learning --> Quiz
+    StudentDash --> Request
+    Quiz --> StudentDash
+    Request --> StudentDash
+    StudentDash --> End
+ 
+    %% Instructor Flow
+    InstructorDash --> ManageCourse
+    InstructorDash --> LiveAndGrade
+    InstructorDash --> FulfillReq
+    ManageCourse --> InstructorDash
+    LiveAndGrade --> InstructorDash
+    FulfillReq --> InstructorDash
+    InstructorDash --> End
+ 
+    %% Admin Flow
+    AdminDash --> AdminOps
+    AdminDash --> Reports
+    AdminOps --> AdminDash
+    Reports --> AdminDash
+    AdminDash --> End
