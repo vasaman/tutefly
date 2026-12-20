@@ -1,0 +1,123 @@
+erDiagram
+    USER {
+        int user_id PK
+        string name
+        string email
+        string password_hash
+        string role
+    }
+ 
+    COURSE {
+        int course_id PK
+        int instructor_id FK
+        string title
+        string description
+        decimal price
+    }
+ 
+    ENROLLMENT {
+        int enrollment_id PK
+        int user_id FK
+        int course_id FK
+        date enrolled_on
+        string status
+    }
+ 
+    MODULE {
+        int module_id PK
+        int course_id FK
+        string title
+    }
+ 
+    CHAPTER {
+        int chapter_id PK
+        int module_id FK
+        string title
+        int sequence
+    }
+ 
+    CONTENT {
+        int content_id PK
+        int chapter_id FK
+        string type
+        string url
+    }
+ 
+    QUIZ {
+        int quiz_id PK
+        int chapter_id FK
+        string title
+    }
+ 
+    ASSIGNMENT {
+        int assignment_id PK
+        int chapter_id FK
+        string title
+        date due_date
+    }
+ 
+    SUBMISSION {
+        int submission_id PK
+        int student_id FK
+        int quiz_id FK
+        int assignment_id FK
+        decimal marks_obtained
+        string status
+    }
+ 
+    LIVE_CLASS {
+        int class_id PK
+        int course_id FK
+        int instructor_id FK
+        string topic
+        datetime scheduled_at
+    }
+ 
+    ATTENDANCE {
+        int attendance_id PK
+        int class_id FK
+        int student_id FK
+        string status
+    }
+ 
+    PAYMENT {
+        int payment_id PK
+        int user_id FK
+        int course_id FK
+        decimal amount
+        string status
+    }
+ 
+    LEARNING_REQUEST {
+        int request_id PK
+        int user_id FK
+        int course_id FK
+        string title
+        string status
+        int vote_count
+    }
+ 
+    USER ||--o{ COURSE : instructs
+    USER ||--o{ ENROLLMENT : enrolls
+    COURSE ||--o{ ENROLLMENT : contains
+ 
+    COURSE ||--o{ MODULE : has
+    MODULE ||--o{ CHAPTER : contains
+    CHAPTER ||--o{ CONTENT : includes
+ 
+    CHAPTER ||--o{ QUIZ : has
+    CHAPTER ||--o{ ASSIGNMENT : has
+    QUIZ ||--o{ SUBMISSION : receives
+    ASSIGNMENT ||--o{ SUBMISSION : receives
+    USER ||--o{ SUBMISSION : submits
+ 
+    COURSE ||--o{ LIVE_CLASS : schedules
+    USER ||--o{ LIVE_CLASS : conducts
+    LIVE_CLASS ||--o{ ATTENDANCE : tracks
+    USER ||--o{ ATTENDANCE : marks
+ 
+    USER ||--o{ PAYMENT : makes
+    COURSE ||--o{ PAYMENT : paid_for
+ 
+    USER ||--o{ LEARNING_REQUEST : creates
+    COURSE ||--o{ LEARNING_REQUEST : belongs_to
